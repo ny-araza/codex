@@ -1,4 +1,4 @@
-CFLAGS = -Wall -Wextra -Werror -g
+CFLAGS = -Wall -Wextra -Werror -pthread -g
 CC = cc
 NAME = codexion
 SRC = main.c parse.c process.c utils.c
