@@ -6,13 +6,14 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:45:24 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/11/30 20:02:23 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/01 07:20:25 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include<stdlib.h>
 #include<stdio.h>
-#include <pthread.h>
+#include<pthread.h>
+#include "parse.h" 
 
 int	ft_isdigit(unsigned int c)
 {
@@ -21,14 +22,12 @@ int	ft_isdigit(unsigned int c)
 	return (-1);
 }
 
-void	*ft_allocate(void *tab, unsigned long size)
+void	*ft_allocate(size_t count, unsigned long size)
 {
-	tab = malloc(sizeof(typeof(tab)) * size);
+	void	*tab;
+	tab = malloc(count * size);
 	if (!tab)
-	{
-		printf("An error occured: malloc returned NULL");
 		return (NULL);
-	}
 	return (tab);
 }
 
@@ -44,4 +43,17 @@ void	*ft_free_all_thread(pthread_t *thread, int size)
 	}
 	return (NULL);
 
+}
+
+void	*ft_free_all_mutex(t_dongle *dongle, int size)
+{
+	int	i;
+
+	i = 0;
+	while (i < size)
+	{
+		pthread_mutex_destroy(&dongle[i].mutex);
+		i++;
+	}
+	return (NULL);
 }

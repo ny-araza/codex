@@ -6,22 +6,23 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 09:58:43 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/11/30 20:04:11 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/01 07:22:37 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdio.h>
 #include "parse.h"
-#include <pthread.h>
 #include <stdlib.h>
 #include "utils.h"
 
-void	*hello(void	*args)
+void	*get_dongle(void	*args)
 {
-	int	value;
+	t_dongle	*dongle;
 
-	value = *(int*)args;
-	printf("thread %d\n", value);
+	dongle = (t_dongle*)args;
+	pthread_mutex_lock(&dongle->mutex);
+	printf("dongle taken %d\n", dongle->id);
+	pthread_mutex_unlock(&dongle->mutex);
 	return (NULL);
 }
 
@@ -29,27 +30,28 @@ void	*hello(void	*args)
 void	*ft_process(t_config *config)
 {
 	pthread_t	*thread;
+	t_dongle	*dongle;
 	int			i;
-	int			*index;
-	int			j;
 
-	j = 0;
-	thread = ft_allocate(&thread, config->nbr_of_coder);
-	index = ft_allocate(&index, config->nbr_of_coder);
+	thread = ft_allocate(sizeof(*thread), config->nbr_of_coder);
+	dongle = ft_allocate(sizeof(t_dongle), config->nbr_of_coder);
 	i = 0;
 	if (!thread)
 		return (NULL);
-	if (!index)
+	if (!dongle)
 		return (NULL);
 	while (i < config->nbr_of_coder)
 	{
-		index[i] = i + 1;
-		pthread_create(&thread[i], NULL, hello, &index[i]);
+		dongle[i].id = i;
+		pthread_mutex_init(&dongle[i].mutex, NULL);
+		pthread_create(&thread[i], NULL, get_dongle, &dongle[i]);
 		i++;
 	}
 
 	ft_free_all_thread(thread, config->nbr_of_coder);
-	free(index);
+	ft_free_all_mutex(*dongle, config->nbr_of_coder);
+
 	free(thread);
+	free(dongle);
 	return (NULL);
 }

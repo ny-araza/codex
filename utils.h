@@ -6,7 +6,7 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:43:56 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/11/30 20:03:21 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/01 07:19:40 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,8 @@
 # define UTILS_H
 
 int		ft_isdigit(int c);
-void	*ft_allocate(void *tab, unsigned long size);
+void	*ft_allocate(size_t count, unsigned long size);
 void	*ft_free_all_thread(pthread_t *thread, int size);
+void	*ft_free_all_mutex(t_dongle dongle, int size);
 
 #endif
