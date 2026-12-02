@@ -6,7 +6,7 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:45:24 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/01 07:20:25 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/02 06:39:11 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,14 +45,15 @@ void	*ft_free_all_thread(pthread_t *thread, int size)
 
 }
 
-void	*ft_free_all_mutex(t_dongle *dongle, int size)
+void	*ft_free_all_mutex(t_coder *coder, int size)
 {
 	int	i;
 
 	i = 0;
 	while (i < size)
 	{
-		pthread_mutex_destroy(&dongle[i].mutex);
+		pthread_mutex_destroy(&coder[i].dongle->mutex);
+		free(coder[i].dongle);
 		i++;
 	}
 	return (NULL);
