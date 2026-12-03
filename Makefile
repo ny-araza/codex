@@ -1,7 +1,7 @@
 CFLAGS = -Wall -Wextra -Werror -pthread -g
 CC = cc
 NAME = codexion
-SRC = main.c parse.c process.c utils.c
+SRC = main.c parse.c process.c utils.c heap.c
 OBJ = $(SRC:.c=.o)
 
 
