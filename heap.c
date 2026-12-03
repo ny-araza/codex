@@ -49,3 +49,8 @@ t_coder	ft_get_priority(t_heap *heap)
 	coder = heap->coder[0];
 	return (coder);
 }
+
+void	ft_heap_pop(t_heap *heap)
+{
+	
+}

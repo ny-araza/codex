@@ -6,7 +6,7 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 09:58:43 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/03 15:46:51 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:49:09 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,7 @@ void	*get_dongle(void	*args)
 {
 	t_heap	*heap;
 	t_coder	priority;
-	int		i;
 
-	i = 0;
 	heap = (t_heap*)args;
 	pthread_mutex_lock(&heap->mutex);
 	priority = ft_get_priority(heap);
