@@ -6,13 +6,14 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 09:07:17 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/01 16:17:04 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/02 07:23:15 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PARSE_H
 # define PARSE_H
 # include <pthread.h>
+# include <sys/time.h>
 
 typedef struct s_config
 {
@@ -40,9 +41,14 @@ typedef	struct s_coder
 	int			is_refactoring;
 	t_config	*config;
 	t_dongle	*dongle;
+	int			time;
 
 }	t_coder;
 
+typedef timeval
+{
+	
+}	
 
 int	ft_parse(int argc, char **argv, t_config *config);
 

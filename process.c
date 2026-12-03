@@ -6,7 +6,7 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 09:58:43 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/02 06:39:17 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/02 07:07:11 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@
 
 void	ft_do_turn(t_coder *coder)
 {
-	printf("compilig %d", coder->id);
+	printf("compilig %d\n", coder->id);
+	// printf("compiling time %d\n", coder->config->time_to_compile);
 	usleep(coder->config->time_to_compile);
 }
 
@@ -29,6 +30,7 @@ void	*get_dongle(void	*args)
 	coder = (t_coder*)args;
 	pthread_mutex_lock(&coder->dongle->mutex);
 	printf("coder %d taken dongle %d\n", coder->id, coder->dongle->id);
+	ft_do_turn(coder);
 	pthread_mutex_unlock(&coder->dongle->mutex);
 	return (NULL);
 }
@@ -51,6 +53,7 @@ void	*ft_process(t_config *config)
 	{
 		coder[i].id = i;
 		coder[i].dongle = ft_allocate(sizeof(t_dongle), 1);
+		coder[i].config = config;
 		if (!coder[i].dongle)
 			return (NULL);
 		coder[i].dongle->id = i;
