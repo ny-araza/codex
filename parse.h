@@ -6,7 +6,7 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 09:07:17 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/03 09:45:21 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:46:40 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,9 +29,11 @@ typedef struct s_config
 
 typedef struct s_dongle
 {
-	int				id;
-	pthread_mutex_t	mutex;
-} t_dongle;
+	int			in_use;
+	int			reserved;
+	long long	wait_use;
+}	t_dongle;
+
 
 typedef	struct s_coder
 {
@@ -41,8 +43,9 @@ typedef	struct s_coder
 	int			is_refactoring;
 	long long	start;
 	long long	timestamp;
+	t_dongle	dongle_left;
+	t_dongle	dongle_right;
 	t_config	*config;
-	t_dongle	*dongle;
 
 }	t_coder;
 

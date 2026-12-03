@@ -42,3 +42,10 @@ void	ft_heap_push(t_heap *heap, t_coder coder)
 	heap->size++;
 	ft_heapify_up(heap, i);
 }
+
+t_coder	ft_get_priority(t_heap *heap)
+{
+	t_coder	coder;
+	coder = heap->coder[0];
+	return (coder);
+}
