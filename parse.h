@@ -6,7 +6,7 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 09:07:17 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/02 07:23:15 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/03 08:07:33 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,16 +39,11 @@ typedef	struct s_coder
 	int			is_compiling;
 	int			is_debugging;
 	int			is_refactoring;
+	long long	start;
 	t_config	*config;
 	t_dongle	*dongle;
-	int			time;
 
 }	t_coder;
-
-typedef timeval
-{
-	
-}	
 
 int	ft_parse(int argc, char **argv, t_config *config);
 

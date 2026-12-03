@@ -6,7 +6,7 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 09:58:43 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/02 07:07:11 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/03 08:16:47 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	ft_do_turn(t_coder *coder)
 
 void	*get_dongle(void	*args)
 {
-	t_coder	*coder;
+	t_coder		*coder;
 
 	coder = (t_coder*)args;
 	pthread_mutex_lock(&coder->dongle->mutex);
@@ -63,7 +63,7 @@ void	*ft_process(t_config *config)
 	}
 
 	ft_free_all_thread(thread, config->nbr_of_coder);
-	
+
 	free(thread);
 	ft_free_all_mutex(coder, config->nbr_of_coder);
 	free(coder);

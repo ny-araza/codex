@@ -6,14 +6,15 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:45:24 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/02 06:39:11 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/03 08:13:02 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include<stdlib.h>
 #include<stdio.h>
 #include<pthread.h>
-#include "parse.h" 
+#include "parse.h"
+#include <sys/time.h>
 
 int	ft_isdigit(unsigned int c)
 {
@@ -57,4 +58,12 @@ void	*ft_free_all_mutex(t_coder *coder, int size)
 		i++;
 	}
 	return (NULL);
+}
+
+long long	ft_get_time_ms()
+{
+	struct timeval	tv;
+
+	gettimeofday(&tv, NULL);
+	return ((long long)(tv.tv_sec * 1000) + (long long)(tv.tv_usec / 1000));
 }
