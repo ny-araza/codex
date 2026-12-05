@@ -5,7 +5,7 @@ SRC = main.c parse.c process.c utils.c heap.c
 OBJ = $(SRC:.c=.o)
 
 
-all: $(NAME)
+all: $(NAME) clean
 
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)

@@ -64,9 +64,9 @@ void	*ft_process(t_config *config)
 		i++;
 	}
 	i = 0;
+	pthread_mutex_init(&heap.mutex, NULL);
 	while (i < config->nbr_of_coder)
 	{
-		pthread_mutex_init(&heap.mutex, NULL);
 		pthread_create(&thread[i], NULL, get_dongle, &heap);
 		i++;
 	}

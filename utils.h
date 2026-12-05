@@ -12,11 +12,11 @@
 
 #ifndef UTILS_H
 # define UTILS_H
+# include "parse.h"
 
 int			ft_isdigit(int c);
 void		*ft_allocate(size_t count, unsigned long size);
 void		*ft_free_all_thread(pthread_t *thread, int size);
-void		*ft_free_all_mutex(t_coder *coder, int size);
 void		*ft_free_all_dongle(t_coder *coder, int size);
 long long	ft_get_time_ms();
 

@@ -46,19 +46,6 @@ void	*ft_free_all_thread(pthread_t *thread, int size)
 
 }
 
-void	*ft_free_all_mutex(t_coder *coder, int size)
-{
-	int	i;
-
-	i = 0;
-	while (i < size)
-	{
-		pthread_mutex_destroy(&coder[i].dongle->mutex);
-		free(coder[i].dongle);
-		i++;
-	}
-	return (NULL);
-}
 
 long long	ft_get_time_ms()
 {
