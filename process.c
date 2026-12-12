@@ -6,7 +6,7 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 13:52:42 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/12 11:37:05 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/12 12:12:24 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,19 +24,19 @@ void	ft_print_action(t_coder *coder, t_simulation *sim, char *action)
 	pthread_mutex_unlock(&sim->print_mutex);
 }
 
-void	ft_compile(t_coder *coder, t_simulation *sim)
+static int	ft_compile(t_coder *coder, t_simulation *sim)
 {
 	pthread_mutex_lock(&sim->state_mutex);
 	coder->is_compiling = 1;
 	coder->last_compile_start = ft_get_time_ms() - sim->start_time;
 	pthread_mutex_unlock(&sim->state_mutex);
 	ft_print_action(coder, sim, "is compiling");
-	// printf("%d is burnout\n", coder->is_burned_out);
 	usleep(sim->config.time_to_compile * 1000);
 	pthread_mutex_lock(&sim->state_mutex);
 	coder->compile_count++;
 	coder->is_compiling = 0;
 	pthread_mutex_unlock(&sim->state_mutex);
+	return (1);
 }
 
 void	ft_debug(t_coder *coder, t_simulation *sim)
@@ -64,7 +64,8 @@ void	*ft_coder_routine(void *args)
 	{
 		if (!ft_request_dongles(coder, sim))
 			break ;
-		ft_compile(coder, sim);
+		if (!ft_compile(coder, sim))
+			return (NULL);
 		ft_release_dongles(coder, sim);
 		ft_debug(coder, sim);
 		ft_refactor(coder, sim);
