@@ -14,42 +14,6 @@
 #include <limits.h>
 #include <stdio.h>
 
-// static int	ft_check_number(char *str)
-// {
-// 	int	i;
-
-// 	if (!str || !str[0])
-// 		return (0);
-// 	i = 0;
-// 	while (str[i])
-// 	{
-// 		if (!ft_is_digit(str[i]))
-// 			return (0);
-// 		i++;
-// 	}
-// 	return (1);
-// }
-
-// static int	ft_atol_checked(char *str, long *result)
-// {
-// 	long	value;
-// 	int		i;
-
-// 	if (!ft_check_number(str))
-// 		return (0);
-// 	value = 0;
-// 	i = 0;
-// 	while (str[i])
-// 	{
-// 		if (value > (LONG_MAX - (str[i] - '0')) / 10)
-// 			return (0);
-// 		value = value * 10 + (str[i] - '0');
-// 		i++;
-// 	}
-// 	*result = value;
-// 	return (1);
-// }
-
 static int	ft_stock_config(long value, int index, t_config *config)
 {
 	if (index == 1 && value >= 0 && value <= 2147483647L)
@@ -84,6 +48,18 @@ static int	ft_parse_scheduler(char *str, t_config *config)
 	return (1);
 }
 
+static int ft_print_parse_error(char *message, int index)
+{
+    
+    if (index != 0)
+        printf("%s %d\n", message, index);
+    else
+        printf("%s\n", message);
+    return (printf("Argument must be: ./codexion number_of_coders\
+        time_to_burnout time_to_compile time_to_debug time_to_refactor\
+        number_of_compiles_required dongle_cooldown scheduler"));
+}
+
 int	ft_parse(int argc, char **argv, t_config *config)
 {
 	long	value;
@@ -92,16 +68,18 @@ int	ft_parse(int argc, char **argv, t_config *config)
 	i = 1;
 	value = 0;
 	if (!config || argc != 9)
-		return (printf("Error: invalid number of arguments\n"), 0);
+		return (ft_print_parse_error("Error: invalid number of arguments", 0), 0);
 	while (i <= 7)
 	{
-		value = atoi(argv[i]);
-		printf("value=%d\n", value >= 0);
+		value = ft_atoi(argv[i]);
+		printf("%ld\n", value);
+		if (value == -1)
+		    return (ft_print_parse_error("Error: invalid argument", i), 0);
 		if (!ft_stock_config(value, i, config))
-			return (printf("Error: invalid argument %d\n", i), 0);
+			return (ft_print_parse_error("Error: invalid argument", i), 0);
 		i++;
 	}
 	if (!ft_parse_scheduler(argv[8], config))
-		return (printf("Error: scheduler must be fifo or edf\n"), 0);
+		return (ft_print_parse_error("Error: scheduler must be fifo or edf", 0), 0);
 	return (1);
 }

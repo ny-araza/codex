@@ -133,5 +133,6 @@ long long	ft_cooldown_end(t_coder *c, long long now);
 int			ft_is_my_turn(t_coder *coder, long long now, t_simulation *sim);
 int			ft_share_dongle(t_coder *a, t_coder *b);
 int			ft_is_digit(char c);
+int         ft_atoi(const char *nptr);
 
 #endif
