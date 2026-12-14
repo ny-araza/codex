@@ -17,6 +17,8 @@
 # include <stdlib.h>
 # include <sys/time.h>
 # include <time.h>
+# include <unistd.h>
+
 
 typedef struct s_config
 {
@@ -134,5 +136,6 @@ int			ft_is_my_turn(t_coder *coder, long long now, t_simulation *sim);
 int			ft_share_dongle(t_coder *a, t_coder *b);
 int			ft_is_digit(char c);
 int         ft_atoi(const char *nptr);
+void        ft_smart_sleep(t_simulation *sim, long long duration_ms);
 
 #endif

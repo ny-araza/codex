@@ -72,7 +72,6 @@ int	ft_parse(int argc, char **argv, t_config *config)
 	while (i <= 7)
 	{
 		value = ft_atoi(argv[i]);
-		printf("%ld\n", value);
 		if (value == -1)
 		    return (ft_print_parse_error("Error: invalid argument", i), 0);
 		if (!ft_stock_config(value, i, config))

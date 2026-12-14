@@ -13,7 +13,6 @@
 #include "codexion.h"
 #include <pthread.h>
 #include <stdio.h>
-#include <unistd.h>
 
 void	ft_print_action(t_coder *coder, t_simulation *sim, char *action)
 {
@@ -31,7 +30,7 @@ static int	ft_compile(t_coder *coder, t_simulation *sim)
 	coder->last_compile_start = ft_get_time_ms() - sim->start_time;
 	pthread_mutex_unlock(&sim->state_mutex);
 	ft_print_action(coder, sim, "is compiling");
-	usleep(sim->config.time_to_compile * 1000);
+	ft_smart_sleep(sim, sim->config.time_to_compile);
 	pthread_mutex_lock(&sim->state_mutex);
 	coder->compile_count++;
 	coder->is_compiling = 0;
@@ -42,13 +41,13 @@ static int	ft_compile(t_coder *coder, t_simulation *sim)
 void	ft_debug(t_coder *coder, t_simulation *sim)
 {
 	ft_print_action(coder, sim, "is debugging");
-	usleep(sim->config.time_to_debug * 1000);
+	ft_smart_sleep(sim, sim->config.time_to_debug);
 }
 
 void	ft_refactor(t_coder *coder, t_simulation *sim)
 {
 	ft_print_action(coder, sim, "is refactoring");
-	usleep(sim->config.time_to_refactor * 1000);
+	ft_smart_sleep(sim, sim->config.time_to_refactor);
 }
 
 void	*ft_coder_routine(void *args)
