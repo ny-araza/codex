@@ -2,8 +2,6 @@
 
 # Codexion
 
-> Master the race for resources before the deadline masters you.
-
 ## Description
 
 **Codexion** is a multithreaded C simulation.
@@ -20,7 +18,7 @@ After a dongle is released, it enters a **cooldown** of `dongle_cooldown` ms dur
 
 When several coders compete for the same dongles, a **scheduler** decides who goes first:
 
-- `fifo`: the coder who has been waiting the longest goes first (First In, First Out).
+- `fifo`: the coder who requested the dongles first has priority; after compiling, a coder re-queues behind those already waiting..
 - `edf`: the coder whose burnout deadline is the closest goes first (Earliest Deadline First).
 
 The goals of the project are to learn POSIX threads, to prevent **deadlocks** and **starvation**, to detect burnout precisely, and to produce a **serialized, readable log**.

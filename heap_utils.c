@@ -17,7 +17,7 @@ int	ft_has_higher_priority(t_heap *heap, t_coder *a, t_coder *b)
 	if (heap->scheduler == 1 && a->deadline != b->deadline)
 		return (a->deadline < b ->deadline);
 	if (heap->scheduler == 0 && a->request_time != b->request_time)
-		return (a->request_time > b->request_time);
+		return (a->request_time < b->request_time);
 	return (a->id < b->id);
 }
 
