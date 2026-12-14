@@ -6,12 +6,11 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:01:09 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/12 10:01:39 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/14 13:30:38 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-#include <pthread.h>
 
 int	ft_is_my_turn(t_coder *coder, long long now, t_simulation *sim)
 {

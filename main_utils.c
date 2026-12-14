@@ -6,12 +6,11 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 13:26:35 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/08 13:37:57 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/14 13:29:22 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-#include <stdio.h>
 
 int	ft_create_thread_utils(
 	int *status, int *join_status, t_simulation *sim, t_thread_data *tdata)

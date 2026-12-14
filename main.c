@@ -6,14 +6,11 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 13:18:07 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/08 21:56:45 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/14 13:29:52 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 static void	ft_init_sim_state(t_simulation *sim, t_config config)
 {

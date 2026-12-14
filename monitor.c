@@ -6,13 +6,11 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:17:31 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/12 09:58:32 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/14 13:30:09 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-#include <stdio.h>
-#include <sys/time.h>
 
 long long	ft_get_next_deadline(t_simulation *simulation)
 {
@@ -52,7 +50,7 @@ int	ft_check_burnout(t_simulation *simulation, long long now)
 		{
 			deadline = coder->last_compile_start
 				+ simulation->config.time_to_burnout;
-			if (now >= deadline)
+			if (now > deadline)
 			{
 				coder->is_burned_out = 1;
 				simulation->simulation_running = 0;

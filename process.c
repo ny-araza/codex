@@ -6,13 +6,11 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 13:52:42 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/12 12:12:24 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/14 13:30:33 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-#include <pthread.h>
-#include <stdio.h>
 
 void	ft_print_action(t_coder *coder, t_simulation *sim, char *action)
 {

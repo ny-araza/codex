@@ -6,7 +6,7 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 13:08:57 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/12 09:59:43 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/14 13:32:38 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@
 # include <sys/time.h>
 # include <time.h>
 # include <unistd.h>
-
+# include <stdio.h>
+# include <string.h>
 
 typedef struct s_config
 {
@@ -135,7 +136,7 @@ long long	ft_cooldown_end(t_coder *c, long long now);
 int			ft_is_my_turn(t_coder *coder, long long now, t_simulation *sim);
 int			ft_share_dongle(t_coder *a, t_coder *b);
 int			ft_is_digit(char c);
-int         ft_atoi(const char *nptr);
-void        ft_smart_sleep(t_simulation *sim, long long duration_ms);
+int			ft_atoi(const char *nptr);
+void		ft_smart_sleep(t_simulation *sim, long long duration_ms);
 
 #endif
