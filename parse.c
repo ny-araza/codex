@@ -6,7 +6,7 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:01:19 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/14 13:30:21 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/14 13:49:24 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static int	ft_stock_config(long value, int index, t_config *config)
 		config->time_to_debug = value;
 	else if (index == 5 && value >= 0)
 		config->time_to_refactor = value;
-	else if (index == 6 && value >= 0 && value <= 2147483647)
+	else if (index == 6 && value > 0 && value <= 2147483647)
 		config->number_of_compiles_required = (int)value;
 	else if (index == 7 && value >= 0)
 		config->dongle_cooldown = value;
