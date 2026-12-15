@@ -1,2 +1,2 @@
-*.o
 codexion
+codex/*.o

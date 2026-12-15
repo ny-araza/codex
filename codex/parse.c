@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ny-araza <ny-araza@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:01:19 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/14 13:49:24 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:43:37 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,9 @@ static int	ft_parse_scheduler(char *str, t_config *config)
 	else if (str[0] == 'e' && str[1] == 'd' && str[2] == 'f'
 		&& str[3] == '\0')
 		config->scheduler = 1;
+	else if (str[0] == 'f' && str[1] == 'i' && str[2] == 'f'
+		&& str[3] == 'o' && str[4] == '\0')
+		config->scheduler = -1;
 	else
 		return (0);
 	return (1);
