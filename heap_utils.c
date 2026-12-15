@@ -6,7 +6,7 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:14:09 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/14 13:14:12 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:27:13 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	ft_has_higher_priority(t_heap *heap, t_coder *a, t_coder *b)
 	if (heap->scheduler == 1 && a->deadline != b->deadline)
 		return (a->deadline < b ->deadline);
 	if (heap->scheduler == 0 && a->request_time != b->request_time)
-		return (a->request_time > b->request_time);
+		return (a->request_time < b->request_time);
 	return (a->id < b->id);
 }
 

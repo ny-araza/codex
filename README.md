@@ -77,21 +77,6 @@ All numeric arguments must be non-negative integers. Any invalid argument prints
 ./codexion 1 800 200 200 200 3 50 fifo
 ```
 
-### Source files
-
-| File | Role |
-|---|---|
-| `main.c`, `main_utils.c` | Argument handling, setup, thread creation and joining |
-| `parse.c`, `ft_atoi.c` | Strict argument parsing and validation |
-| `init.c` | Initialization of coders, dongles and sync primitives |
-| `process.c`, `process_utils.c` | Coder routine (compile / debug / refactor), logging, state helpers |
-| `resource.c`, `ressource_utils.c` | Dongle request, priority ("is it my turn?"), cooldown, release |
-| `heap.c`, `heap_utils.c` | Priority queue (binary heap) used by the schedulers |
-| `monitor.c`, `monitor_utils.c` | Monitor thread: burnout detection |
-| `free.c` | Stopping the simulation, joining threads, cleanup |
-| `utils.c` | Time helpers |
-| `codexion.h` | Structures and prototypes |
-
 ## Blocking cases handled
 
 ### Deadlock prevention (Coffman's conditions)
@@ -150,22 +135,12 @@ Three mutexes and two condition variables are used, each protecting a distinct s
 | Primitive | Protects | Used by |
 |---|---|---|
 | `resource_mutex` + `resource_cond` | Dongles (`available`, `available_at`) and the priority heap | Coders, monitor (wake-up) |
-| `state_mutex` + `state_cond` | `simulation_running`, `finished_coders`, coder state (`last_compile_start`, `compile_count`, `is_compiling`) | Coders, monitor |
+| `state_mutex` + `state_cond` | `simulation_running`, `finished_coders`, coder state (`last_compile_start`, `is_compiling`) | Coders, monitor |
 | `print_mutex` | `stdout` | Everyone who logs |
 
 ### Dongles: `resource_mutex` and `resource_cond`
 
 `ft_request_dongles` locks `resource_mutex`, pushes the coder into the heap, then loops in `ft_taken_dongle_priority`:
-
-```c
-while (sim->simulation_running)
-{
-    if (ft_is_my_turn(coder, now, sim))
-        if (ft_taken_dongle(coder, sim))   /* takes BOTH dongles atomically */
-            return (1);
-    pthread_cond_wait(&sim->resource_cond, &sim->resource_mutex);
-}
-```
 
 `pthread_cond_wait` atomically releases the mutex and sleeps, so a coder consumes no CPU while waiting. When a coder finishes compiling, `ft_release_dongles` updates both dongles and calls `pthread_cond_broadcast(&resource_cond)` **inside** the critical section, so every waiting neighbour re-evaluates its situation. Because the condition is re-checked in a `while` loop, spurious wake-ups are harmless.
 
@@ -201,3 +176,7 @@ AI (Claude) was used as a support tool:
 
 - **Debugging:** diagnosing why the program did not stop after a burnout (threads stuck in a long `usleep`) and the design of an interruptible sleep.
 - **Code review:** spotting issues such as the repeated calls to `ft_monitor_check`, the `if (!status)` pointer test in `ft_create_thread_utils`, and a leftover debug `printf` in the parser.
+
+```bash
+    c1r11s6% valgrind --tool=helgrind ./codexion 2 1000 100 100 100 5 500 fifo
+```

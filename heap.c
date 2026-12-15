@@ -6,12 +6,11 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:08:57 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/12 08:42:42 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:28:57 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-#include <stdio.h>
 
 int	ft_heap_init(t_heap *heap, int capacity, int scheduler)
 {

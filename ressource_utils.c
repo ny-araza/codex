@@ -6,7 +6,7 @@
 /*   By: ny-araza <ny-araza@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 09:05:09 by ny-araza          #+#    #+#             */
-/*   Updated: 2026/12/12 09:46:12 by ny-araza         ###   ########.fr       */
+/*   Updated: 2026/12/15 09:13:46 by ny-araza         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ int	ft_share_dongle(t_coder *a, t_coder *b)
 
 int	ft_taken_dongle_priority(t_simulation *sim, t_coder *coder)
 {
-	while (sim->simulation_running)
+	while (ft_is_running(sim))
 	{
 		if (sim->config.number_of_coders != 1
 			&& ft_is_my_turn(coder, ft_get_time_ms(), sim))
