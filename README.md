@@ -176,7 +176,3 @@ AI (Claude) was used as a support tool:
 
 - **Debugging:** diagnosing why the program did not stop after a burnout (threads stuck in a long `usleep`) and the design of an interruptible sleep.
 - **Code review:** spotting issues such as the repeated calls to `ft_monitor_check`, the `if (!status)` pointer test in `ft_create_thread_utils`, and a leftover debug `printf` in the parser.
-
-```bash
-    c1r11s6% valgrind --tool=helgrind ./codexion 2 1000 100 100 100 5 500 fifo
-```
