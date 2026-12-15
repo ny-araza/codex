@@ -167,8 +167,6 @@ Three mutexes and two condition variables are used, each protecting a distinct s
 - `man pthread_create`, `man pthread_mutex_lock`, `man pthread_cond_wait`, `man pthread_cond_timedwait`, `man gettimeofday`, `man usleep`
 - Coffman conditions (deadlock): https://en.wikipedia.org/wiki/Deadlock_(computer_science)
 - Earliest deadline first scheduling: https://en.wikipedia.org/wiki/Earliest_deadline_first_scheduling
-- Binary heap: https://en.wikipedia.org/wiki/Binary_heap
-- Operating Systems: Three Easy Pieces, chapters on concurrency: https://pages.cs.wisc.edu/~remzi/OSTEP/
 
 ### Use of AI
 
